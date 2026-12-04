@@ -8,6 +8,7 @@ session:
   active_epic_id: e01
   active_story_id: null
   epic_complete: e01
+  expo_sdk: 58
 handoff:
   next_skill: kickoff-branch
 bug_cycle: {}
