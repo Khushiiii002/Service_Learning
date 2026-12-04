@@ -25,7 +25,10 @@ jest.mock('expo-sharing', () => ({
 }));
 
 jest.mock('expo-file-system', () => ({
-  getInfoAsync: jest.fn(async () => ({ exists: true, isFile: true })),
+  File: jest.fn().mockImplementation((uri: string) => ({
+    uri,
+    exists: true,
+  })),
 }));
 
 const { default: App } = await import('./App');
