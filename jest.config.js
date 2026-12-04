@@ -4,4 +4,8 @@ module.exports = {
     '^.+\\.[tj]sx?$': 'babel-jest',
   },
   transformIgnorePatterns: ['node_modules'],
+  moduleNameMapper: {
+    '^expo-print$': '<rootDir>/__mocks__/expo-print.js',
+    '^expo-sharing$': '<rootDir>/__mocks__/expo-sharing.js',
+  },
 };
