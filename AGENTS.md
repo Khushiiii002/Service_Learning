@@ -24,7 +24,7 @@ Load subdirectory context by file glob — see project-specific routing table (s
 ## Project
 
 Simple accessible React Native worksheet app for a special care-needs children center; predefined templates generate multiple printable PDF versions.
-Stack: TypeScript / React Native / Expo SDK 58 / expo-print / expo-sharing / Jest / Node 22
+Stack: TypeScript / React Native 0.88 / React 19 / Expo SDK 58 / expo-print / expo-sharing / Jest / Node 22
 
 ## Commands
 
