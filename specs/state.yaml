@@ -6,7 +6,8 @@ session:
   project: Worksheet App
   phase: Plan
   active_epic_id: e01
-  active_story_id: e01s04
+  active_story_id: null
+  epic_complete: e01
 handoff:
   next_skill: kickoff-branch
 bug_cycle: {}

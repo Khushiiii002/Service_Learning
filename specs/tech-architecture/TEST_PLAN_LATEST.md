@@ -1,4 +1,4 @@
 # Test Plan
 
 Jest + jest-expo + @testing-library/react-native for template data, HTML rendering, and PDF generation flow.
-Mock expo-print and expo-sharing in tests. Preflight: `npm run test && npm run lint && npm run build`.
+Mock expo-print and expo-sharing in tests. Preflight: `bun test && bun run lint && bun run build`.

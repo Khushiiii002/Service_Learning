@@ -20,7 +20,7 @@ All changes MUST follow Conventional Commits 1.0.0 and Semantic Versioning 2.0.0
 - **No Direct Coding:** Never write code directly for directives like "build feature X". Route feature work through bigpowers skills (`survey-context`, `plan-work`, `develop-tdd`, `verify-work`).
 - **Verification Mandate:** Every story must include runnable `verify:` commands. Verify every change with tests. Provide step-by-step UAT to user.
 - **Traceability Mandate:** Every story MUST have at least one `story: eNNsNN` tag in implementing code or tests.
-- **Preflight:** `npm run test && npm run lint && npm run build` must be green before forward work.
+- **Preflight:** `bun test && bun run lint && bun run build` must be green before forward work.
 
 ## Always Green & Discovered Defects
 

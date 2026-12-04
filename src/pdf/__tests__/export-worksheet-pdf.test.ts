@@ -1,4 +1,10 @@
-import { exportWorksheetPdf } from '../export-worksheet-pdf';
+jest.mock('expo-print', () => ({
+  printToFileAsync: jest.fn(async () => ({ uri: 'file:///tmp/test.pdf', numberOfPages: 1 })),
+}));
+
+const { exportWorksheetPdf } = await import('../export-worksheet-pdf');
+
+export {};
 
 describe('exportWorksheetPdf', () => {
   it('calls expo-print with the worksheet HTML and returns a file uri', async () => {

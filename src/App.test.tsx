@@ -1,4 +1,3 @@
-import React from 'react';
 import { create, ReactTestInstance } from 'react-test-renderer';
 
 jest.mock('react-native', () => ({
@@ -19,7 +18,7 @@ jest.mock('expo-sharing', () => ({
   shareAsync: jest.fn(async () => ({})),
 }));
 
-import App from './App';
+const { default: App } = await import('./App');
 
 describe('App', () => {
   it('renders without crashing', () => {

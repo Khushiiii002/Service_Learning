@@ -30,24 +30,24 @@ Stack: TypeScript / React Native / Expo / expo-print / expo-sharing / Jest / Nod
 
 | Action | Command |
 |--------|---------|
-| Run | `npm start` |
-| Test | `npm run test` |
-| Build | `npm run build` |
-| Lint | `npm run lint` |
-| Preflight | `npm run test && npm run lint && npm run build` |
+| Run | `bun start` |
+| Test | `bun test` |
+| Build | `bun run build` |
+| Lint | `bun run lint` |
+| Preflight | `bun test && bun run lint && bun run build` |
 | CI | `gh pr checks` (when a PR is open) |
 
 ## Test
 
-`npm run test`
+`bun test`
 
 ## Lint
 
-`npm run lint`
+`bun run lint`
 
 ## Build
 
-`npm run build`
+`bun run build`
 
 ## Architecture
 
