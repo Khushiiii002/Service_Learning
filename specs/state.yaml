@@ -1,0 +1,14 @@
+workflow_mode: solo-git
+active_flow: plan
+vcs:
+  kind: git
+session:
+  project: Worksheet App
+  phase: Plan
+  active_epic_id: e01
+  active_story_id: e01s01
+handoff:
+  next_skill: kickoff-branch
+bug_cycle: {}
+metrics:
+  story_start: null

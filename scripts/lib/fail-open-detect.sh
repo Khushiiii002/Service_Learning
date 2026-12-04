@@ -1,0 +1,1 @@
+/home/yugaaank/.bun/install/global/node_modules/bigpowers/scripts/lib/fail-open-detect.sh

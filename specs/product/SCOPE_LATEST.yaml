@@ -1,0 +1,41 @@
+project: Worksheet App
+core_value: Teachers quickly create accessible printable worksheets in multiple PDF versions from predefined templates.
+summary: >
+  Worksheet app for a special care-needs children center. Teachers choose predefined worksheet templates,
+  customize content and format, generate several versions of the same sheet, and export printable PDFs.
+  Prototype stays local, simple, and accessible; no child data or external services.
+in_scope:
+  - id: e01s01
+    item: Teacher can choose and customize alphabet writing practice, then export printable PDF.
+  - id: e01s02
+    item: Teacher can choose and customize match-the-following, then export printable PDF.
+  - id: e01s03
+    item: Teacher can choose and customize which-is-bigger, then export printable PDF.
+  - id: e01s04
+    item: Teacher can generate multiple versions of one template and export all versions as PDF.
+out_of_scope:
+  - item: Student LMS, parent login, teacher login
+    reason: Separate project; not needed for worksheet prototype.
+  - item: Student growth report automation
+    reason: Separate project; reuse templating later.
+  - item: Sales call recording, transcription, analysis
+    reason: Separate project; privacy and STT out of prototype scope.
+  - item: Child data, student records, recordings
+    reason: Prototype must not collect sensitive child data.
+  - item: Cloud sync, accounts, internet-required generation
+    reason: Keep prototype local and simple.
+  - item: Printing automation
+    reason: PDF export is enough for first prototype.
+constraints:
+  tech: TypeScript / React Native / Expo / expo-print / expo-sharing / Jest / Node 22
+  privacy: Local only; no external APIs; no child data.
+  accessibility: Simple mobile UI; screen-reader labels; large touch targets; readable text; printable PDF.
+success_criteria:
+  - Teacher can pick a predefined template.
+  - Teacher can customize content/difficulty/format.
+  - Teacher can generate multiple versions.
+  - Teacher can generate and share printable PDF output from the device.
+  - Prototype includes alphabet writing practice, match-the-following, which-is-bigger.
+references:
+  - specs/product/VISION_LATEST.yaml
+  - CONVENTIONS.md

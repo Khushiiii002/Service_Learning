@@ -1,0 +1,19 @@
+id: e01
+title: Worksheet App prototype
+stories:
+  - id: e01s01
+    title: Alphabet writing practice PDF
+    bcps: 3
+    delta: ADDED
+  - id: e01s02
+    title: Match-the-following worksheet PDF
+    bcps: 3
+    delta: ADDED
+  - id: e01s03
+    title: Which-is-bigger worksheet PDF
+    bcps: 3
+    delta: ADDED
+  - id: e01s04
+    title: Generate multiple versions as PDF
+    bcps: 5
+    delta: ADDED

@@ -1,0 +1,9 @@
+bugs:
+  - bug_id: BUG-001
+    date: "2026-12-04"
+    severity: high
+    priority: high
+    scope: preflight
+    summary: Preflight unavailable on empty repo and broken Node runtime
+    file: specs/bugs/BUG-001-preflight-unavailable.md
+    status: resolved

@@ -1,0 +1,46 @@
+story_id: e01s01
+title: Alphabet writing practice PDF
+status: failing
+bcps: 3
+spec: e01s01-alphabet-writing-practice-pdf.md
+tasks:
+  - id: e01s01t01
+    description: Scaffold Expo React Native TypeScript project with Jest and expo-print.
+    verify: npm run test && npm run build
+    risk: P1
+    status: failing
+    allure:
+      severity: high
+      categories: ["scaffold"]
+  - id: e01s01t02
+    description: Add alphabet writing practice template data and type.
+    verify: npm test -- --runTestsByPath src/templates/alphabet-writing-practice.test.ts
+    risk: P1
+    status: failing
+    allure:
+      severity: high
+      categories: ["templates"]
+  - id: e01s01t03
+    description: Render alphabet worksheet HTML with repeated writing lines.
+    verify: npm test -- --runTestsByPath src/render/render-alphabet-worksheet.test.ts
+    risk: P1
+    status: failing
+    allure:
+      severity: high
+      categories: ["rendering"]
+  - id: e01s01t04
+    description: Convert rendered worksheet HTML to PDF with expo-print.
+    verify: npm test -- --runTestsByPath src/pdf/export-worksheet-pdf.test.ts
+    risk: P1
+    status: failing
+    allure:
+      severity: high
+      categories: ["pdf"]
+  - id: e01s01t05
+    description: Add accessible teacher UI to choose template, edit letters/text/font size, share PDF.
+    verify: npm test -- --runTestsByPath src/App.test.tsx && npm run build
+    risk: P1
+    status: failing
+    allure:
+      severity: high
+      categories: ["accessibility"]

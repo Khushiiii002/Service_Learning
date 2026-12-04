@@ -1,0 +1,6 @@
+target_version: 0.1.0
+epics:
+  - id: e01
+    title: Worksheet App prototype
+    capsule: specs/epics/e01-worksheet-app
+    stories: [e01s01, e01s02, e01s03, e01s04]
