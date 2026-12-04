@@ -7,3 +7,11 @@ bugs:
     summary: Preflight unavailable on empty repo and broken Node runtime
     file: specs/bugs/BUG-001-preflight-unavailable.md
     status: resolved
+  - bug_id: BUG-002
+    date: "2026-12-04"
+    severity: medium
+    priority: high
+    scope: pdf-share
+    summary: Share PDF reports "generated pdf not found" due to new-file-system exists gate
+    file: specs/bugs/BUG-002-share-pdf-not-found.md
+    status: open
