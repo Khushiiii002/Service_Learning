@@ -1,0 +1,19 @@
+{
+  "expo": {
+    "name": "Worksheet App",
+    "slug": "worksheet-app",
+    "version": "0.1.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "light",
+    "backgroundColor": "#ffffff",
+    "android": {
+      "package": "com.servicelearning.worksheetapp"
+    },
+    "ios": {
+      "bundleIdentifier": "com.servicelearning.worksheetapp"
+    },
+    "plugins": [
+      "expo-sharing"
+    ]
+  }
+}

@@ -10,6 +10,7 @@ import {
   Pressable,
 } from 'react-native';
 import * as Sharing from 'expo-sharing';
+import * as FileSystem from 'expo-file-system';
 import { alphabetWritingPracticeTemplate } from './templates/alphabet-writing-practice';
 import { matchTheFollowingTemplate } from './templates/match-the-following';
 import { whichIsBiggerTemplate } from './templates/which-is-bigger';
@@ -106,16 +107,33 @@ export default function App() {
       const result = await exportWorksheetPdf(html);
       setUri(result.uri);
     } catch (error) {
-      Alert.alert('Error', 'Failed to generate PDF');
+      const message = error instanceof Error ? error.message : String(error);
+      Alert.alert('Generate failed', message || 'Unknown error');
     }
   };
 
   const handleShare = async () => {
     if (!uri) return;
     try {
-      await Sharing.shareAsync(uri);
+      const available = await Sharing.isAvailableAsync();
+      if (!available) {
+        Alert.alert('Unavailable', 'Sharing is not available on this device.');
+        return;
+      }
+      const info = await FileSystem.getInfoAsync(uri);
+      if (!info.exists) {
+        setUri(null);
+        Alert.alert('File missing', 'The generated PDF was not found. Please generate it again.');
+        return;
+      }
+      await Sharing.shareAsync(uri, {
+        mimeType: 'application/pdf',
+        UTI: 'com.adobe.pdf',
+        dialogTitle: 'Share worksheet PDF',
+      });
     } catch (error) {
-      Alert.alert('Error', 'Failed to share PDF');
+      const message = error instanceof Error ? error.message : String(error);
+      Alert.alert('Share failed', message || 'Unknown error');
     }
   };
 

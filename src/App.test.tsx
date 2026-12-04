@@ -20,7 +20,12 @@ jest.mock('expo-print', () => ({
 }));
 
 jest.mock('expo-sharing', () => ({
+  isAvailableAsync: jest.fn(async () => true),
   shareAsync: jest.fn(async () => ({})),
+}));
+
+jest.mock('expo-file-system', () => ({
+  getInfoAsync: jest.fn(async () => ({ exists: true, isFile: true })),
 }));
 
 const { default: App } = await import('./App');
