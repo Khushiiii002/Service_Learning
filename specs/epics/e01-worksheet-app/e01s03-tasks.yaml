@@ -1,6 +1,6 @@
 story_id: e01s03
 title: Which-is-bigger worksheet PDF
-status: failing
+status: passing
 bcps: 3
 spec: e01s03-which-is-bigger-worksheet-pdf.md
 tasks:
@@ -8,7 +8,7 @@ tasks:
     description: Add predefined which-is-bigger template with editable values and share printable PDF.
     verify: npm test -- src/templates && npm test -- src/pdf && npm run build
     risk: P1
-    status: failing
+    status: passing
     allure:
       severity: high
       categories: ["templates", "pdf"]

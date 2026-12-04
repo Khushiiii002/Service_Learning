@@ -1,6 +1,6 @@
 story_id: e01s04
 title: Generate multiple versions as PDF
-status: failing
+status: passing
 bcps: 5
 spec: e01s04-generate-multiple-versions-as-pdf.md
 tasks:
@@ -8,7 +8,7 @@ tasks:
     description: Generate multiple versions of one template and share all versions as PDF.
     verify: npm test -- src/render && npm test -- src/pdf && npm run build
     risk: P0
-    status: failing
+    status: passing
     allure:
       severity: critical
       categories: ["rendering", "pdf"]

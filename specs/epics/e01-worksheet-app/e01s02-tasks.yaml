@@ -1,6 +1,6 @@
 story_id: e01s02
 title: Match-the-following worksheet PDF
-status: failing
+status: passing
 bcps: 3
 spec: e01s02-match-the-following-worksheet-pdf.md
 tasks:
@@ -8,7 +8,7 @@ tasks:
     description: Add predefined match-the-following template with editable pairs and share printable PDF.
     verify: npm test -- src/templates && npm test -- src/pdf && npm run build
     risk: P1
-    status: failing
+    status: passing
     allure:
       severity: high
       categories: ["templates", "pdf"]
