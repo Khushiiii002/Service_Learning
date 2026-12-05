@@ -16,19 +16,22 @@ jest.mock('react-native', () => ({
 }));
 
 jest.mock('expo-print', () => ({
-  printToFileAsync: jest.fn(async () => ({ uri: 'file:///tmp/test.pdf', numberOfPages: 1 })),
+  printToFileAsync: jest.fn(async () => ({
+    uri: 'file:///tmp/test.pdf',
+    numberOfPages: 1,
+    base64: 'JVBERi0=',
+  })),
+}));
+
+jest.mock('expo-file-system/legacy', () => ({
+  cacheDirectory: 'file:///scoped-cache/',
+  EncodingType: { Base64: 'base64' },
+  writeAsStringAsync: jest.fn(async () => undefined),
 }));
 
 jest.mock('expo-sharing', () => ({
   isAvailableAsync: jest.fn(async () => true),
   shareAsync: jest.fn(async () => ({})),
-}));
-
-jest.mock('expo-file-system', () => ({
-  File: jest.fn().mockImplementation((uri: string) => ({
-    uri,
-    exists: true,
-  })),
 }));
 
 const { default: App } = await import('./App');
@@ -50,6 +53,12 @@ function findByLabel(root: ReactTestInstance, label: string) {
 function press(component: ReactTestInstance) {
   act(() => {
     component.props.onPress();
+  });
+}
+
+async function pressAsync(component: ReactTestInstance) {
+  await act(async () => {
+    await component.props.onPress();
   });
 }
 
@@ -79,5 +88,24 @@ describe('App', () => {
     const renderer = renderApp();
     press(findByLabel(renderer.root, 'Template: bigger')[0]);
     expect(findByLabel(renderer.root, 'Comparisons input').length).toBeGreaterThan(0);
+  });
+
+  it('shares the generated PDF with an application/pdf share intent', async () => {
+    const Sharing = await import('expo-sharing');
+    const { Alert } = await import('react-native');
+    const renderer = renderApp();
+
+    await pressAsync(findByLabel(renderer.root, 'Generate PDF button')[0]);
+    await pressAsync(findByLabel(renderer.root, 'Share PDF button')[0]);
+
+    expect(Sharing.shareAsync).toHaveBeenCalledWith(
+      expect.stringMatching(/^file:\/\/\/scoped-cache\/worksheet-\d+\.pdf$/),
+      {
+        mimeType: 'application/pdf',
+        UTI: 'com.adobe.pdf',
+        dialogTitle: 'Share worksheet PDF',
+      },
+    );
+    expect(Alert.alert).not.toHaveBeenCalled();
   });
 });
