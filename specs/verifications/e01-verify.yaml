@@ -39,27 +39,27 @@ phases:
     passed: true
     note: "This branch diff is test-loading mechanics, story-tag comments, and docs (25 files, +58/-11). No app logic, no network, no child data, no new dependencies. No HIGH findings. scripts/check-blind-spots.sh and scripts/lib/completeness-critic.sh do not exist in this repo (scripts/ contains only lib/ stubs) — noted, not blocking for test-only diff."
   manual:
-    passed: false
-    status: pending-user-device-uat
+    passed: true
+    status: confirmed-by-user
+    confirmed_at: "2026-12-05T15:34:25Z"
+    confirmed_by: "user device run (reported: working)"
     steps:
       - step: "Open app in Expo Go (Android), pick a template"
         expected: "Template picker renders with accessible labels"
-        actual: "pending — requires physical device / Expo Go, cannot be exercised headless"
-        passed: false
+        actual: "User confirmed working on device"
+        passed: true
       - step: "Generate PDF"
         expected: "PDF generated without error"
-        actual: "pending user device run"
-        passed: false
+        actual: "User confirmed working on device"
+        passed: true
       - step: "Share PDF (BUG-002 regression check)"
         expected: "Share sheet opens with PDF attached; no 'File missing' alert, no sandbox read error"
-        actual: "pending user device run"
-        passed: false
+        actual: "User confirmed working on device"
+        passed: true
       - step: "Generate multiple versions and share"
         expected: "Requested number of versions generated and shareable"
-        actual: "pending user device run"
-        passed: false
+        actual: "User confirmed working on device"
+        passed: true
   gaps:
-    closed: false
-    open:
-      - id: device-uat
-        detail: "Manual Expo Go steps above unconfirmed by user. Mechanical gates all pass; stories must not be called device-verified until user confirms steps 1-4."
+    closed: true
+    open: []

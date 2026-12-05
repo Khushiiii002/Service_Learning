@@ -10,15 +10,14 @@ session:
   epic_complete: e01
   expo_sdk: 58
 handoff:
-  last_step_completed: "BUG-003 fixed (dual bun/npm runners green); verify-work mechanical gates pass — see specs/verifications/e01-verify.yaml"
+  last_step_completed: "BUG-003 fixed (dual bun/npm runners green); verify-work complete — mechanical gates pass and Expo Go device UAT confirmed by user (2026-12-05) — see specs/verifications/e01-verify.yaml"
   open_decisions:
-    - "On-device Expo Go UAT pending user confirmation (Generate -> Share PDF, BUG-002 regression) — stories are headless-verified, not device-verified, until then"
     - "Test suite must pass under both bun test and npm test (jest); preflight encodes both (BUG-003)"
   required_reading:
     - CONVENTIONS.md
     - specs/verifications/e01-verify.yaml
     - specs/bugs/BUG-003-dual-bun-npm-test-runner.md
-  next_skill: verify-work
+  next_skill: release-branch
 bug_cycle:
   bug_id: BUG-003
   current_step: 5
