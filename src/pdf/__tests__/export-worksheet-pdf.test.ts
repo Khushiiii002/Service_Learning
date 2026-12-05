@@ -1,3 +1,4 @@
+// story: e01s04
 jest.mock('expo-print', () => ({
   printToFileAsync: jest.fn(async () => ({
     uri: 'file:///tmp/test.pdf',
@@ -12,9 +13,19 @@ jest.mock('expo-file-system/legacy', () => ({
   writeAsStringAsync: jest.fn(async () => undefined),
 }));
 
-const { exportWorksheetPdf } = await import('../export-worksheet-pdf');
-const Print = await import('expo-print');
-const FileSystem = await import('expo-file-system/legacy');
+// Loaded via require in beforeAll (not top-level await, not static import) so
+// this suite runs under both runners: Bun registers jest.mock calls before the
+// load, Jest hoists them, and both provide CommonJS require.
+declare const require: <T>(id: string) => T;
+let exportWorksheetPdf: (typeof import('../export-worksheet-pdf'))['exportWorksheetPdf'];
+let Print: typeof import('expo-print');
+let FileSystem: typeof import('expo-file-system/legacy');
+
+beforeAll(() => {
+  exportWorksheetPdf = require<typeof import('../export-worksheet-pdf')>('../export-worksheet-pdf').exportWorksheetPdf;
+  Print = require<typeof import('expo-print')>('expo-print');
+  FileSystem = require<typeof import('expo-file-system/legacy')>('expo-file-system/legacy');
+});
 
 export {};
 
