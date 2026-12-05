@@ -1,3 +1,4 @@
+// story: e01s03
 import type { WhichIsBiggerTemplate } from '../templates/which-is-bigger';
 
 export function renderWhichIsBigger(template: WhichIsBiggerTemplate): string {

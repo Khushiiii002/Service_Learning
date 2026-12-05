@@ -1,3 +1,4 @@
+// story: e01s02
 import { renderMatchTheFollowing } from '../render-match-the-following';
 import { matchTheFollowingTemplate } from '../../templates/match-the-following';
 

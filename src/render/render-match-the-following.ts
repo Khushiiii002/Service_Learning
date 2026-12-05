@@ -1,3 +1,4 @@
+// story: e01s02
 import type { MatchTheFollowingTemplate } from '../templates/match-the-following';
 
 export function renderMatchTheFollowing(template: MatchTheFollowingTemplate): string {

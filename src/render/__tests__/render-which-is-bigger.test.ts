@@ -1,3 +1,4 @@
+// story: e01s03
 import { renderWhichIsBigger } from '../render-which-is-bigger';
 import { whichIsBiggerTemplate } from '../../templates/which-is-bigger';
 

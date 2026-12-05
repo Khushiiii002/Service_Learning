@@ -1,3 +1,4 @@
+// story: e01s01
 import React from 'react';
 import { act, create, ReactTestInstance, ReactTestRenderer } from 'react-test-renderer';
 
@@ -34,7 +35,15 @@ jest.mock('expo-sharing', () => ({
   shareAsync: jest.fn(async () => ({})),
 }));
 
-const { default: App } = await import('./App');
+// Loaded via require in beforeAll (not top-level await, not static import) so
+// this suite runs under both runners: Bun registers jest.mock calls before the
+// load, Jest hoists them, and both provide CommonJS require.
+declare const require: <T>(id: string) => T;
+let App: (typeof import('./App'))['default'];
+
+beforeAll(() => {
+  App = require<typeof import('./App')>('./App').default;
+});
 
 function renderApp(): ReactTestRenderer {
   let renderer!: ReactTestRenderer;
@@ -91,8 +100,8 @@ describe('App', () => {
   });
 
   it('shares the generated PDF with an application/pdf share intent', async () => {
-    const Sharing = await import('expo-sharing');
-    const { Alert } = await import('react-native');
+    const Sharing = require<typeof import('expo-sharing')>('expo-sharing');
+    const { Alert } = require<typeof import('react-native')>('react-native');
     const renderer = renderApp();
 
     await pressAsync(findByLabel(renderer.root, 'Generate PDF button')[0]);
