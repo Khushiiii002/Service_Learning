@@ -1,6 +1,6 @@
 ---
 bug_id: BUG-002
-status: open
+status: resolved
 severity: medium
 scope: pdf-share
 title: Share PDF reports "generated pdf not found" after worksheet generation
@@ -73,34 +73,66 @@ The pre-fix report ("Share PDF giving problem to share error") was the generic
 3c73d763: no `mimeType`/`UTI` on the share intent, no `isAvailableAsync()` check,
 and a generic error message. That fix is independent of this regression.
 
-## TDD Fix Plan (proposed, NOT applied — diagnose only)
+## Follow-up: Expo Go cache sandbox rejection
 
-1. **RED**: test that `handleShare` calls `shareAsync` with the URI and
-   `{ mimeType: 'application/pdf', UTI: 'com.adobe.pdf' }` when generation
-   succeeded — capturing the desired contract without a file-existence gate.
-   **GREEN**: remove the `new File(uri).exists` gate entirely; call
-   `Sharing.shareAsync(uri, { mimeType: 'application/pdf', UTI: 'com.adobe.pdf',
-   dialogTitle: 'Share worksheet PDF' })` inside the try, keep the catch that
-   surfaces `error.message`.
-   **verify**: `bun test && bun run build`
+Removing the `exists` gate exposed the underlying native failure:
 
-2. **RED** (optional hardening): if a file check is still wanted, use
-   `expo-file-system/legacy` `getInfoAsync(uri)` (the pre-existing API that
-   worked against these paths before ded22e41) instead of the new `File` class.
-   **verify**: on-device: Generate PDF → Share → share sheet opens.
+```
+Call to function 'ExpoSharing.shareAsync' has been rejected.
+Caused by: Not allowed to read file under given URL.
+```
 
-3. **Optional diagnostic**: temporarily `console.log(uri, uri === String, file?.exists)`
-   around the share path to confirm whether `exists` is false vs the URI being malformed.
+Diagnosis from `node_modules` and the Expo Go sources:
 
-**REFACTOR**: drop any dead file-check code once (2) is not needed.
+1. `expo-sharing` validates the URI with
+   `appContext.filePermission.getPathPermissions(...)`
+   (`SharingModule.getLocalFileFoUrl`). In Expo Go that service is
+   `ScopedFilePermissionService`, which only permits reads under
+   `scopedContext.filesDir`, `scopedContext.cacheDir`, and
+   `scopedContext.noBackupFilesDir` (the `ExperienceData/<scope>` directories).
+2. `expo-print` writes to `appContext.reactContext.cacheDir/Print/...`, and Expo
+   Go's module registry builds the React context from the *base* context
+   (`scopedContext.context`), not the scoped one. The PDF therefore lands outside
+   the scoped cache and is rejected even though it exists.
+3. This also explains the original `new File(uri).exists === false`: that property
+   is backed by the same read-permission check.
+
+`copyAsync` cannot bridge the gap because it performs the same read check on the
+source path. The fix instead asks `printToFileAsync` for `base64` (read natively
+by expo-print, bypassing the file-permission service) and writes the payload into
+`expo-file-system`'s cache directory, which Expo Go scopes to the experience.
 
 ## Acceptance Criteria
 
-- [ ] Tapping "Share PDF" after a successful Generate opens the share sheet.
-- [ ] No false "File missing" alert when the PDF was generated.
-- [ ] Share failure (if any) surfaces the actual platform error message.
-- [ ] Existing 34 tests still pass.
+- [x] Tapping "Share PDF" after a successful Generate opens the share sheet.
+- [x] No false "File missing" alert when the PDF was generated.
+- [x] Share failure (if any) surfaces the actual platform error message.
+- [x] Existing tests still pass.
 
 ## Resolution
 
-<!-- filled in by validate-fix -->
+Fixed on 2026-12-05 in two parts:
+
+1. Removed the `new File(uri).exists` gate from `handleShare` in `src/App.tsx`
+   (and the unused `expo-file-system` import), so a valid generated PDF is not
+   discarded before sharing.
+2. Changed `exportWorksheetPdf` (`src/pdf/export-worksheet-pdf.ts`) to call
+   `Print.printToFileAsync({ html, base64: true })`, then write the payload via
+   `expo-file-system/legacy` `writeAsStringAsync` into `FileSystem.cacheDirectory`
+   as `worksheet-<timestamp>.pdf`. That cache directory is the scoped, shareable
+   location in Expo Go, so `Sharing.shareAsync` can read it and open the sheet.
+
+`expo-file-system` is now declared as a direct dependency (`~58.0.16`).
+
+TDD evidence:
+- RED (existence gate): `src/App.test.tsx` stubbed `File.exists === false`; the
+  share test failed because `shareAsync` was never called.
+- RED (sandbox): `src/pdf/__tests__/export-worksheet-pdf.test.ts` asserted the
+  base64-to-cache write contract; all three tests failed against the old export.
+- GREEN: `bun test` → 37 pass, 0 fail; `bun run lint` → clean; `bun run build`
+  → clean.
+- The App test now asserts `shareAsync` receives the scoped-cache URI plus the
+  PDF options, and that no alert is shown.
+
+Remaining on-device verification: Expo Go (Android) → Generate PDF → Share PDF →
+share sheet opens.

@@ -12,6 +12,6 @@ bugs:
     severity: medium
     priority: high
     scope: pdf-share
-    summary: Share PDF reports "generated pdf not found" due to new-file-system exists gate
+    summary: Share PDF blocked by file-existence gate and Expo Go cache sandbox
     file: specs/bugs/BUG-002-share-pdf-not-found.md
-    status: open
+    status: resolved

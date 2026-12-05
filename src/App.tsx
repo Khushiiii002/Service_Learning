@@ -10,7 +10,6 @@ import {
   Pressable,
 } from 'react-native';
 import * as Sharing from 'expo-sharing';
-import { File } from 'expo-file-system';
 import { alphabetWritingPracticeTemplate } from './templates/alphabet-writing-practice';
 import { matchTheFollowingTemplate } from './templates/match-the-following';
 import { whichIsBiggerTemplate } from './templates/which-is-bigger';
@@ -118,12 +117,6 @@ export default function App() {
       const available = await Sharing.isAvailableAsync();
       if (!available) {
         Alert.alert('Unavailable', 'Sharing is not available on this device.');
-        return;
-      }
-      const file = new File(uri);
-      if (!file.exists) {
-        setUri(null);
-        Alert.alert('File missing', 'The generated PDF was not found. Please generate it again.');
         return;
       }
       await Sharing.shareAsync(uri, {
