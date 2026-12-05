@@ -1,3 +1,4 @@
+// story: e01s01
 import type { AlphabetWritingPracticeTemplate } from '../templates/alphabet-writing-practice';
 
 export function renderAlphabetWorksheet(template: AlphabetWritingPracticeTemplate): string {

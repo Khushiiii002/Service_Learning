@@ -1,3 +1,4 @@
+// story: e01s04
 import type { AlphabetWritingPracticeTemplate } from '../templates/alphabet-writing-practice';
 import type { MatchTheFollowingTemplate } from '../templates/match-the-following';
 import type { WhichIsBiggerTemplate } from '../templates/which-is-bigger';

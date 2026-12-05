@@ -1,16 +1,27 @@
 workflow_mode: solo-git
-active_flow: plan
+active_flow: verify
 vcs:
   kind: git
 session:
   project: Worksheet App
-  phase: Plan
+  phase: Verify
   active_epic_id: e01
   active_story_id: null
   epic_complete: e01
   expo_sdk: 58
 handoff:
-  next_skill: kickoff-branch
-bug_cycle: {}
+  last_step_completed: "BUG-003 fixed (dual bun/npm runners green); verify-work mechanical gates pass — see specs/verifications/e01-verify.yaml"
+  open_decisions:
+    - "On-device Expo Go UAT pending user confirmation (Generate -> Share PDF, BUG-002 regression) — stories are headless-verified, not device-verified, until then"
+    - "Test suite must pass under both bun test and npm test (jest); preflight encodes both (BUG-003)"
+  required_reading:
+    - CONVENTIONS.md
+    - specs/verifications/e01-verify.yaml
+    - specs/bugs/BUG-003-dual-bun-npm-test-runner.md
+  next_skill: verify-work
+bug_cycle:
+  bug_id: BUG-003
+  current_step: 5
+  completed_steps: [1, 2, 3, 4]
 metrics:
-  story_start: null
+  story_start: "2026-12-05T15:29:16Z"

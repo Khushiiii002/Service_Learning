@@ -1,3 +1,4 @@
+// story: e01s03
 export interface SizeComparison {
   valueA: string;
   valueB: string;

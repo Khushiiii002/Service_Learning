@@ -1,0 +1,9 @@
+{
+  "defect_class": "top-level-await-or-dynamic-import-in-test (incompatible with babel-jest CJS transform; only Bun supports TLA)",
+  "grep_pattern": "await import\\(|^await ",
+  "match_count": 0,
+  "sweep_scope": "src/",
+  "patched_in_pr": ["src/App.test.tsx", "src/pdf/__tests__/export-worksheet-pdf.test.ts"],
+  "tracked_issues": [],
+  "note": "scripts/verify-generalize-sweep.sh does not exist in this repo; sweep evidence recorded here instead."
+}

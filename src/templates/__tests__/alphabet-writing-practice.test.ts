@@ -1,3 +1,4 @@
+// story: e01s01
 import { alphabetWritingPracticeTemplate } from '../alphabet-writing-practice';
 
 describe('alphabetWritingPracticeTemplate', () => {

@@ -15,3 +15,11 @@ bugs:
     summary: Share PDF blocked by file-existence gate and Expo Go cache sandbox
     file: specs/bugs/BUG-002-share-pdf-not-found.md
     status: resolved
+  - bug_id: BUG-003
+    date: "2026-12-05"
+    severity: medium
+    priority: high
+    scope: test-runner
+    summary: Tests pass under bun test but fail under npm test (jest) due to top-level await import
+    file: specs/bugs/BUG-003-dual-bun-npm-test-runner.md
+    status: resolved

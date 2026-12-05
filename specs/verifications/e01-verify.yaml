@@ -1,0 +1,65 @@
+story_id: e01
+stories_covered: [e01s01, e01s02, e01s03, e01s04]
+verified_at: "2026-12-05T15:29:16Z"
+verifier: verify-work
+branch: fix/dual-test-runner
+phases:
+  smoke:
+    passed: true
+    command: "bunx expo export --platform android --output-dir /tmp/opencode/export-smoke"
+    note: "Cold bundling from scratch: Android bundled 612 modules, exit 0"
+  build:
+    passed: true
+    command: "bun run build"
+    note: "tsc --noEmit exit 0"
+  lint:
+    passed: true
+    command: "bun run lint"
+    note: "eslint . exit 0"
+  tests:
+    passed: true
+    bun:
+      command: "bun test"
+      result: "37 pass, 0 fail, 146 expect() calls, 11 files"
+    npm_jest:
+      command: "npm test"
+      result: "11/11 suites passed, 37 tests passed"
+    bun_run_test_jest:
+      command: "bun run test"
+      result: "11/11 suites passed, 37 tests passed"
+  task_verify_commands:
+    passed: true
+    note: "All per-task verify: commands from e01s01-e01s04 tasks.yaml run via npm test -- <path> (scaffold/alphabet/render/pdf/App/render/pdf) plus npm run build — all PASS"
+  terminal_verdict:
+    command: "bun test && npm test && bun run lint && bun run build"
+    exit_code: 0
+    captured_at: "2026-12-05T15:29:16Z"
+    note: "Single contiguous run — do not merge output from other attempts. react-test-renderer deprecation warnings only."
+  security:
+    passed: true
+    note: "This branch diff is test-loading mechanics, story-tag comments, and docs (25 files, +58/-11). No app logic, no network, no child data, no new dependencies. No HIGH findings. scripts/check-blind-spots.sh and scripts/lib/completeness-critic.sh do not exist in this repo (scripts/ contains only lib/ stubs) — noted, not blocking for test-only diff."
+  manual:
+    passed: false
+    status: pending-user-device-uat
+    steps:
+      - step: "Open app in Expo Go (Android), pick a template"
+        expected: "Template picker renders with accessible labels"
+        actual: "pending — requires physical device / Expo Go, cannot be exercised headless"
+        passed: false
+      - step: "Generate PDF"
+        expected: "PDF generated without error"
+        actual: "pending user device run"
+        passed: false
+      - step: "Share PDF (BUG-002 regression check)"
+        expected: "Share sheet opens with PDF attached; no 'File missing' alert, no sandbox read error"
+        actual: "pending user device run"
+        passed: false
+      - step: "Generate multiple versions and share"
+        expected: "Requested number of versions generated and shareable"
+        actual: "pending user device run"
+        passed: false
+  gaps:
+    closed: false
+    open:
+      - id: device-uat
+        detail: "Manual Expo Go steps above unconfirmed by user. Mechanical gates all pass; stories must not be called device-verified until user confirms steps 1-4."

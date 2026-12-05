@@ -1,3 +1,4 @@
+// story: e01s03
 import { whichIsBiggerTemplate } from '../which-is-bigger';
 
 describe('whichIsBiggerTemplate', () => {

@@ -1,1 +1,26 @@
-stories: []
+stories:
+  - id: e01s01
+    status: passing
+    headless_verified: true
+    device_uat: pending-user-confirmation
+    verify_evidence: specs/verifications/e01-verify.yaml
+  - id: e01s02
+    status: passing
+    headless_verified: true
+    device_uat: pending-user-confirmation
+    verify_evidence: specs/verifications/e01-verify.yaml
+  - id: e01s03
+    status: passing
+    headless_verified: true
+    device_uat: pending-user-confirmation
+    verify_evidence: specs/verifications/e01-verify.yaml
+  - id: e01s04
+    status: passing
+    headless_verified: true
+    device_uat: pending-user-confirmation
+    verify_evidence: specs/verifications/e01-verify.yaml
+device_uat: pending-user-confirmation
+bugs:
+  BUG-001: resolved
+  BUG-002: resolved
+  BUG-003: resolved

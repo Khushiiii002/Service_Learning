@@ -31,15 +31,15 @@ Stack: TypeScript / React Native 0.88 / React 19 / Expo SDK 58 / expo-print / ex
 | Action | Command |
 |--------|---------|
 | Run | `bun start` |
-| Test | `bun test` |
+| Test | `bun test` and `npm test` (both must pass) |
 | Build | `bun run build` |
 | Lint | `bun run lint` |
-| Preflight | `bun test && bun run lint && bun run build` |
+| Preflight | `bun test && npm test && bun run lint && bun run build` |
 | CI | `gh pr checks` (when a PR is open) |
 
 ## Test
 
-`bun test`
+`bun test` and `npm test` (Jest) — suite must pass under both runners (BUG-003)
 
 ## Lint
 
