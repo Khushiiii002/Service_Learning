@@ -136,3 +136,6 @@ TDD evidence:
 
 Remaining on-device verification: Expo Go (Android) → Generate PDF → Share PDF →
 share sheet opens.
+
+**Confirmed 2026-12-05:** user ran the Expo Go device check and reported it
+working (Generate → Share PDF). Recorded in `specs/verifications/e01-verify.yaml`.
