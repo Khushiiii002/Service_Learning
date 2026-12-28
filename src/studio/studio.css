@@ -1,0 +1,36 @@
+* { box-sizing:border-box }
+body {margin:0; color:#233c34; background:#f6f5ef; font-family:system-ui,sans-serif}
+.studio {height:100dvh;overflow:auto;background:#f6f5ef;padding:0 max(22px,calc((100vw - 1220px)/2)) 50px}
+.mast,.preview-head,.preview-pane nav,.options,.wordmark,.check {display:flex;align-items:center}
+.mast {justify-content:space-between;border-bottom:1px solid #cbd0c4;padding:18px 0;color:#395249;font-size:.88rem}
+.wordmark {gap:10px;font-size:1.21rem;font-weight:750;letter-spacing:-.04em}
+.mark {background:#265645;color:#ffc884;border-radius:12px;font-size:27px;line-height:42px;text-align:center;width:42px}
+.intro {padding:28px 0 22px}
+.intro h1,.studio h2 {font-family:Georgia,serif;font-weight:500;letter-spacing:-.035em;margin:0}
+.intro h1 {font-size:clamp(36px,4vw,56px)}
+.intro p {margin:7px 0 0;color:#516258}
+.desk {display:grid;grid-template-columns:minmax(310px,0.85fr) minmax(380px,1.25fr);align-items:start;gap:22px}
+.controls,.preview-pane {background:#fffefa;border:1px solid #d4d8cc;border-radius:20px;padding:24px}
+.studio h2 {font-size:25px;margin-bottom:15px}
+.library {display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:26px}
+.studio button,.studio input,.studio textarea,.studio select {font:inherit}
+.studio button {cursor:pointer}
+.studio button:focus-visible,.studio :is(input,select,textarea):focus-visible {outline:3px solid #377cad;outline-offset:2px}
+.activity {display:flex;align-items:center;gap:8px;text-align:left;background:white;color:#274236;border:1px solid #d3d7cc;border-radius:12px;padding:8px;font-weight:600!important;font-size:14px!important}
+.activity[aria-pressed=true] {border:2px solid #35654d;background:#eff4e9;padding:7px}
+.tile {min-width:38px;height:38px;display:grid;place-items:center;border-radius:9px;font: bold 16px Georgia,serif}
+.controls label {display:block;margin:12px 0;font-size:14px;font-weight:600}
+.controls :is(input:not([type=checkbox]),textarea,select) {display:block;width:100%;margin-top:6px;padding:10px;border:1px solid #acb7ab;background:white;color:#22372d;border-radius:8px}
+.controls textarea {resize:vertical;min-height:50px}
+.options {gap:16px}.options label {flex:1;margin:0}
+.controls .check {display:flex;gap:8px;margin:15px 0;font-weight:500}
+.download {background:#285c47;border:0;color:white;width:100%;padding:13px 18px;border-radius:10px;font-weight:700!important;display:flex;justify-content:space-between;margin-top:16px}
+.studio button:disabled {opacity:.45;cursor:default}
+[role=status] {display:block;margin-top:6px;color:#385c4c}
+[role=alert] {color:#963d28}
+.preview-head,.preview-pane nav {justify-content:space-between;gap:10px}
+.preview-head {margin-bottom:15px}.preview-head h2 {margin:0}.preview-head span,.preview-pane nav {color:#52645b;font-size:13px}
+.sheet-well {background:#e8ede4;border-radius:12px;padding:20px;display:flex;justify-content:center;min-height:230px}
+.sheet-well canvas {display:block;width:min(100%,460px);height:auto;align-self:start;box-shadow:0 3px 12px #273b3022}
+.preview-pane nav {margin-top:12px}.preview-pane nav button {background:white;color:#284a39;border:1px solid #c6cec1;padding:7px 10px;border-radius:8px}
+@media(max-width:780px){.desk{grid-template-columns:1fr}.controls,.preview-pane{padding:18px}.mast>span{display:none}.studio{padding:0 14px 30px}}
