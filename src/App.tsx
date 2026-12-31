@@ -63,6 +63,8 @@ function WorksheetApp(): React.JSX.Element {
   const [comparisons, setComparisons] = useState(DEFAULT_COMPARISONS);
   const [fontSize, setFontSize] = useState(alphabetWritingPracticeTemplate.defaultFontSize);
   const [versions, setVersions] = useState(1);
+  // story: e02s04
+  const [shuffleSeed, setShuffleSeed] = useState('');
   const [uri, setUri] = useState<string | null>(null);
   const [previewHtml, setPreviewHtml] = useState<string | null>(null);
   const [isExporting, setIsExporting] = useState(false);
@@ -78,7 +80,8 @@ function WorksheetApp(): React.JSX.Element {
       return null;
     }
     const safeVersions = Math.max(MIN_VERSIONS, Math.min(MAX_VERSIONS, Math.floor(versions) || 1));
-    return renderMultipleVersionsHtml(generateMultipleVersions(template, safeVersions), 'Worksheet');
+    const seed = shuffleSeed === '' ? undefined : Number(shuffleSeed);
+    return renderMultipleVersionsHtml(generateMultipleVersions(template, safeVersions, seed), 'Worksheet');
   };
 
   const handlePreview = () => {
@@ -214,6 +217,16 @@ function WorksheetApp(): React.JSX.Element {
             keyboardType="numeric"
             hint={`${MIN_VERSIONS}–${MAX_VERSIONS}; extra values are clamped.`}
           />
+          {versions > 1 && (
+            <Field
+              label="Shuffle seed (optional)"
+              value={shuffleSeed}
+              onChangeText={(text) => setShuffleSeed(text.replace(/\D/g, '').slice(0, 9))}
+              accessibilityLabel="Shuffle seed input"
+              keyboardType="number-pad"
+              hint="Use up to 9 digits. Reuse the same number to repeat the order."
+            />
+          )}
         </Section>
 
         <View style={styles.actions}>

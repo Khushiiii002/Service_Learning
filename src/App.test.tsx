@@ -208,6 +208,22 @@ describe('App', () => {
     expect(Alert.alert).not.toHaveBeenCalled();
   });
 
+  // story: e02s04
+  it('uses the selected shuffle seed for both preview and export', async () => {
+    const Print = require<typeof import('expo-print')>('expo-print');
+    const { root } = renderApp();
+    act(() => findByLabel(root, 'Letters input')[0].props.onChangeText('ZQX'));
+    expect(findByLabel(root, 'Shuffle seed input')).toHaveLength(0);
+    act(() => findByLabel(root, 'Version count input')[0].props.onChangeText('3'));
+    act(() => findByLabel(root, 'Shuffle seed input')[0].props.onChangeText('0'));
+    press(findByLabel(root, 'Preview worksheet button')[0]);
+    const html: string = findByLabel(root, 'Worksheet preview')[0].props.source.html;
+    const letters = [...html.matchAll(/class="letter">(.)</g)].map(match => match[1]);
+    expect(letters.join('')).toBe('QXZQXZZXQ');
+    await pressAsync(findByLabel(root, 'Generate PDF from preview button')[0]);
+    expect(Print.printToFileAsync).toHaveBeenCalledWith({ html, base64: true });
+  });
+
   it('previews the exact html it exports to PDF', async () => {
     const Print = require<typeof import('expo-print')>('expo-print');
     (Print.printToFileAsync as jest.Mock).mockClear();
