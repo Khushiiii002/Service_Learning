@@ -1,77 +1,49 @@
 // story: e01s04
-import type { AlphabetWritingPracticeTemplate } from '../templates/alphabet-writing-practice';
-import type { MatchTheFollowingTemplate } from '../templates/match-the-following';
-import type { WhichIsBiggerTemplate } from '../templates/which-is-bigger';
+// story: e02s04
+import type { WorksheetTemplate } from '../templates/build-template';
 import { renderAlphabetWorksheet } from './render-alphabet-worksheet';
 import { renderMatchTheFollowing } from './render-match-the-following';
 import { renderWhichIsBigger } from './render-which-is-bigger';
 
-const ALPHABET = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
+// Keep preview and export in sync when the editor doesn't supply a seed.
+const DEFAULT_SEED = 42;
 
-function rotateLetters(letters: string[], count: number): string[][] {
-  const versions: string[][] = [];
-  for (let v = 0; v < count; v++) {
-    const shifted = letters.map((_, i) => ALPHABET[(i + v) % ALPHABET.length]);
-    versions.push(shifted);
-  }
-  return versions;
+// Mulberry32 uses 32-bit operations so Bun, Jest and Hermes agree.
+function seededRandom(seed: number): () => number {
+  return () => {
+    seed = (seed + 0x6d2b79f5) | 0;
+    let value = Math.imul(seed ^ (seed >>> 15), seed | 1);
+    value ^= value + Math.imul(value ^ (value >>> 7), value | 61);
+    return ((value ^ (value >>> 14)) >>> 0) / 0x100000000;
+  };
 }
 
-function rotatePairs(pairs: { left: string; right: string }[], count: number): { left: string; right: string }[][] {
-  const versions: { left: string; right: string }[][] = [];
-  for (let v = 0; v < count; v++) {
-    const shifted = pairs.map((p, i) => ({
-      left: ALPHABET[(i + v) % ALPHABET.length],
-      right: p.right,
-    }));
-    versions.push(shifted);
+function shuffled<T>(items: T[], random: () => number): T[] {
+  const copy = [...items];
+  for (let i = copy.length - 1; i > 0; i--) {
+    const j = Math.floor(random() * (i + 1));
+    [copy[i], copy[j]] = [copy[j], copy[i]];
   }
-  return versions;
-}
-
-function rotateComparisons(comps: { valueA: string; valueB: string }[], count: number): { valueA: string; valueB: string }[][] {
-  const versions: { valueA: string; valueB: string }[][] = [];
-  for (let v = 0; v < count; v++) {
-    const shifted = comps.map((c, i) => ({
-      valueA: ALPHABET[(i + v * 2) % ALPHABET.length],
-      valueB: c.valueB,
-    }));
-    versions.push(shifted);
-  }
-  return versions;
+  return copy;
 }
 
 export function generateMultipleVersions(
-  template: AlphabetWritingPracticeTemplate | MatchTheFollowingTemplate | WhichIsBiggerTemplate,
+  template: WorksheetTemplate,
   count: number,
+  seed = DEFAULT_SEED,
 ): string[] {
-  const versions: string[] = [];
-
-  if ('defaultLetters' in template) {
-    const t = template as AlphabetWritingPracticeTemplate;
-    const letterSets = rotateLetters(t.defaultLetters.map((l) => l.character), count);
-    for (const letters of letterSets) {
-      const variant = {
-        ...t,
-        defaultLetters: letters.map((c) => ({ character: c, traceCount: 3 })),
-      };
-      versions.push(renderAlphabetWorksheet(variant));
+  const random = seededRandom(seed);
+  const order = <T>(items: T[]): T[] => count === 1 ? items : shuffled(items, random);
+  return Array.from({ length: count }, () => {
+    if ('defaultLetters' in template) {
+      return renderAlphabetWorksheet({ ...template, defaultLetters: order(template.defaultLetters) });
     }
-  } else if ('defaultPairs' in template) {
-    const t = template as MatchTheFollowingTemplate;
-    const pairSets = rotatePairs(t.defaultPairs, count);
-    for (const pairs of pairSets) {
-      const variant = { ...t, defaultPairs: pairs };
-      versions.push(renderMatchTheFollowing(variant));
+    if ('defaultPairs' in template) {
+      const answers = order(template.defaultPairs);
+      const defaultPairs = template.defaultPairs.map(({ left }, i) => ({ left, right: answers[i].right }));
+      return renderMatchTheFollowing({ ...template, defaultPairs });
     }
-  } else if ('defaultComparisons' in template) {
-    const t = template as WhichIsBiggerTemplate;
-    const compSets = rotateComparisons(t.defaultComparisons, count);
-    for (const comps of compSets) {
-      const variant = { ...t, defaultComparisons: comps };
-      versions.push(renderWhichIsBigger(variant));
-    }
-  }
-
-  return versions;
+    const defaultComparisons = order(template.defaultComparisons);
+    return renderWhichIsBigger({ ...template, defaultComparisons });
+  });
 }
