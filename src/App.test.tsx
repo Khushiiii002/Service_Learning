@@ -10,6 +10,7 @@ jest.mock('react-native', () => ({
   TextInput: 'TextInput',
   Pressable: 'Pressable',
   ScrollView: 'ScrollView',
+  Switch: 'Switch',
   ActivityIndicator: 'ActivityIndicator',
   Alert: { alert: jest.fn() },
   Platform: {
@@ -209,13 +210,42 @@ describe('App', () => {
   });
 
   // story: e02s04
+  it('lets teachers clear the default count and enter two versions', () => {
+    const { root } = renderApp();
+    const count = () => findByLabel(root, 'Version count input')[0].props;
+    expect(count().value).toBe('1');
+    act(() => count().onChangeText(''));
+    expect(count().value).toBe('');
+    act(() => count().onChangeText('2'));
+    expect(count().value).toBe('2');
+    press(findByLabel(root, 'Preview worksheet button')[0]);
+    const html: string = findByLabel(root, 'Worksheet preview')[0].props.source.html;
+    expect(html.match(/<section\b/g)).toHaveLength(2);
+  });
+
+  it('previews and exports identical copies in entered order when shuffle is off', async () => {
+    const Print = require<typeof import('expo-print')>('expo-print');
+    const { root } = renderApp();
+    act(() => findByLabel(root, 'Letters input')[0].props.onChangeText('ZQX'));
+    act(() => findByLabel(root, 'Version count input')[0].props.onChangeText('2'));
+    act(() => findByLabel(root, 'Shuffle')[0].props.onValueChange(false));
+    expect(findByLabel(root, 'Shuffle seed input')).toHaveLength(0);
+    press(findByLabel(root, 'Preview worksheet button')[0]);
+    const html: string = findByLabel(root, 'Worksheet preview')[0].props.source.html;
+    const pages = html.match(/<section\b[\s\S]*?<\/section>/g) ?? [];
+    expect(pages).toHaveLength(2);
+    expect(pages[1]).toBe(pages[0]);
+    expect([...html.matchAll(/class="letter">(.)</g)].map(m => m[1]).join('')).toBe('ZQXZQX');
+    await pressAsync(findByLabel(root, 'Generate PDF from preview button')[0]);
+    expect(Print.printToFileAsync).toHaveBeenCalledWith({ html, base64: true });
+  });
+
   it('uses the selected shuffle seed for both preview and export', async () => {
     const Print = require<typeof import('expo-print')>('expo-print');
     const { root } = renderApp();
     act(() => findByLabel(root, 'Letters input')[0].props.onChangeText('ZQX'));
-    expect(findByLabel(root, 'Shuffle seed input')).toHaveLength(0);
-    act(() => findByLabel(root, 'Version count input')[0].props.onChangeText('3'));
     act(() => findByLabel(root, 'Shuffle seed input')[0].props.onChangeText('0'));
+    act(() => findByLabel(root, 'Version count input')[0].props.onChangeText('3'));
     press(findByLabel(root, 'Preview worksheet button')[0]);
     const html: string = findByLabel(root, 'Worksheet preview')[0].props.source.html;
     const letters = [...html.matchAll(/class="letter">(.)</g)].map(match => match[1]);

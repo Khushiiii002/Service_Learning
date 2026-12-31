@@ -1,7 +1,7 @@
 // story: e01s01
 import '../global.css';
 import React, { useState } from 'react';
-import { ScrollView, StyleSheet, Text, View } from 'react-native';
+import { ScrollView, StyleSheet, Switch, Text, View } from 'react-native';
 import { SafeAreaProvider, SafeAreaView } from 'react-native-safe-area-context';
 import { Uniwind } from 'uniwind';
 import * as Sharing from 'expo-sharing';
@@ -62,8 +62,9 @@ function WorksheetApp(): React.JSX.Element {
   const [pairs, setPairs] = useState(DEFAULT_PAIRS);
   const [comparisons, setComparisons] = useState(DEFAULT_COMPARISONS);
   const [fontSize, setFontSize] = useState(alphabetWritingPracticeTemplate.defaultFontSize);
-  const [versions, setVersions] = useState(1);
+  const [versions, setVersions] = useState(String(MIN_VERSIONS));
   // story: e02s04
+  const [shuffle, setShuffle] = useState(true);
   const [shuffleSeed, setShuffleSeed] = useState('');
   const [uri, setUri] = useState<string | null>(null);
   const [previewHtml, setPreviewHtml] = useState<string | null>(null);
@@ -79,9 +80,12 @@ function WorksheetApp(): React.JSX.Element {
       setShowContentError(true);
       return null;
     }
-    const safeVersions = Math.max(MIN_VERSIONS, Math.min(MAX_VERSIONS, Math.floor(versions) || 1));
+    const safeVersions = Math.max(MIN_VERSIONS, Math.min(MAX_VERSIONS, Number(versions)));
     const seed = shuffleSeed === '' ? undefined : Number(shuffleSeed);
-    return renderMultipleVersionsHtml(generateMultipleVersions(template, safeVersions, seed), 'Worksheet');
+    const pages = shuffle
+      ? generateMultipleVersions(template, safeVersions, seed)
+      : Array<string>(safeVersions).fill(generateMultipleVersions(template, 1)[0]);
+    return renderMultipleVersionsHtml(pages, 'Worksheet');
   };
 
   const handlePreview = () => {
@@ -211,21 +215,27 @@ function WorksheetApp(): React.JSX.Element {
         <Section title="Copies">
           <Field
             label="Number of versions"
-            value={String(versions)}
-            onChangeText={(text) => setVersions(parseInt(text, 10) || MIN_VERSIONS)}
+            value={versions}
+            onChangeText={(text) => setVersions(text.replace(/\D/g, ''))}
             accessibilityLabel="Version count input"
-            keyboardType="numeric"
-            hint={`${MIN_VERSIONS}–${MAX_VERSIONS}; extra values are clamped.`}
+            keyboardType="number-pad"
+            hint={`Enter ${MIN_VERSIONS}–${MAX_VERSIONS}. Leave blank for one version.`}
           />
-          {versions > 1 && (
+          <View className="my-2 flex-row items-center justify-between">
+            <Text style={{ color: colors.ink, fontSize: typeScale.body }}>Shuffle</Text>
+            <Switch accessibilityLabel="Shuffle" value={shuffle} onValueChange={setShuffle} />
+          </View>
+          {shuffle ? (
             <Field
               label="Shuffle seed (optional)"
               value={shuffleSeed}
               onChangeText={(text) => setShuffleSeed(text.replace(/\D/g, '').slice(0, 9))}
               accessibilityLabel="Shuffle seed input"
               keyboardType="number-pad"
-              hint="Use up to 9 digits. Reuse the same number to repeat the order."
+              hint="One version keeps your order. For multiple versions, reuse the same seed to repeat the shuffle."
             />
+          ) : (
+            <Text style={{ color: colors.inkSecondary }}>All copies keep the order you entered.</Text>
           )}
         </Section>
 
